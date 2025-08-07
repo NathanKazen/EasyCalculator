@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator Android</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            font-family: system-ui;
+            overflow: hidden;
+            background-color: #1f2937;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bg-gray-100 { background-color: #f3f4f6; }
+        .bg-gray-200 { background-color: #e5e7eb; }
+        .bg-gray-300 { background-color: #d1d5db; }
+        .bg-gray-400 { background-color: #9ca3af; }
+        .bg-gray-800 { background-color: #1f2937; }
+        .bg-white { background-color: #ffffff; }
+        .bg-yellow-500 { background-color: #f59e0b; }
+        .bg-yellow-600 { background-color: #d97706; }
+        .text-gray-800 { color: #1f2937; }
+        .text-gray-400 { color: #9ca3af; }
+        .text-white { color: #ffffff; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-5xl { font-size: 3rem; }
+        .font-bold { font-weight: 700; }
+        .font-light { font-weight: 300; }
+        .p-4 { padding: 1rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .shadow-xl { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); }
+        .overflow-hidden { overflow: hidden; }
+        .grid { display: grid; }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .gap-2 { gap: 0.5rem; }
+        .col-span-2 { grid-column: span 2 / span 2; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .items-end { align-items: flex-end; }
+        .justify-end { justify-content: flex-end; }
+        .min-h-screen { min-height: 100vh; }
+        .max-w-md { max-width: 28rem; }
+        .overflow-x-auto { overflow-x: auto; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .btn { transition: all 0.2s ease; transform: scale(1); }
+        .btn:active { transform: scale(0.95); opacity: 0.8; }
+        .screen { overflow: hidden; }
+        .btn { min-height: 7vh; }
+        .calculator-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100vh; /* isi penuh layar */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+<div class="calculator-container flex flex-col">
+    <div class="screen bg-gray-800 p-4 flex flex-col items-end justify-end" style="flex: 4;">
+        <div id="history" class="text-gray-400 text-lg h-6 overflow-hidden"></div>
+        <div id="display" class="text-white text-5xl font-light py-2 overflow-x-auto whitespace-nowrap">0</div>
+    </div>
+
+    <div class="grid grid-cols-4 gap-2 p-4 bg-gray-100" style="flex: 6;">
+        <button onclick="clearAll()" class="btn bg-gray-300 text-gray-800 font-bold py-4 rounded-xl">AC</button>
+        <button onclick="toggleSign()" class="btn bg-gray-300 text-gray-800 font-bold py-4 rounded-xl">+/-</button>
+        <button onclick="percentage()" class="btn bg-gray-300 text-gray-800 font-bold py-4 rounded-xl">%</button>
+        <button onclick="operator('/')" class="btn bg-yellow-500 text-white text-2xl font-bold py-4 rounded-xl">÷</button>
+
+        <button onclick="appendNumber(7)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">7</button>
+        <button onclick="appendNumber(8)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">8</button>
+        <button onclick="appendNumber(9)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">9</button>
+        <button onclick="operator('*')" class="btn bg-yellow-500 text-white text-2xl font-bold py-4 rounded-xl">×</button>
+
+        <button onclick="appendNumber(4)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">4</button>
+        <button onclick="appendNumber(5)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">5</button>
+        <button onclick="appendNumber(6)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">6</button>
+        <button onclick="operator('-')" class="btn bg-yellow-500 text-white text-2xl font-bold py-4 rounded-xl">-</button>
+
+        <button onclick="appendNumber(1)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">1</button>
+        <button onclick="appendNumber(2)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">2</button>
+        <button onclick="appendNumber(3)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">3</button>
+        <button onclick="operator('+')" class="btn bg-yellow-500 text-white text-2xl font-bold py-4 rounded-xl">+</button>
+
+        <button onclick="appendNumber(0)" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl col-span-2 text-xl">0</button>
+        <button onclick="appendDecimal()" class="btn bg-gray-200 text-gray-800 font-bold py-4 rounded-xl text-xl">.</button>
+        <button onclick="calculate()" class="btn bg-yellow-500 text-white text-2xl font-bold py-4 rounded-xl">=</button>
+    </div>
+</div>
+
+<script>
+    let currentInput = '0';
+    let previousInput = '0';
+    let operation = null;
+    let resetScreen = false;
+    const display = document.getElementById('display');
+    const historyDisplay = document.getElementById('history');
+    function updateDisplay() { display.textContent = currentInput; }
+    function appendNumber(number) {
+        if (currentInput === '0' || resetScreen) { currentInput = ''; resetScreen = false; }
+        currentInput += number; updateDisplay();
+    }
+    function appendDecimal() {
+        if (resetScreen) { currentInput = '0.'; resetScreen = false; updateDisplay(); return; }
+        if (!currentInput.includes('.')) { currentInput += '.'; updateDisplay(); }
+    }
+    function clearAll() { currentInput = '0'; previousInput = '0'; operation = null; historyDisplay.textContent = ''; updateDisplay(); }
+    function toggleSign() { currentInput = (parseFloat(currentInput) * -1).toString(); updateDisplay(); }
+    function percentage() { currentInput = (parseFloat(currentInput) / 100).toString(); updateDisplay(); }
+    function operator(op) {
+        if (operation !== null) calculate();
+        previousInput = currentInput; operation = op; resetScreen = true;
+        historyDisplay.textContent = `${previousInput} ${operation}`;
+    }
+    function calculate() {
+        if (operation === null || resetScreen) return;
+        const prev = parseFloat(previousInput);
+        const current = parseFloat(currentInput);
+        let result;
+        switch (operation) {
+            case '+': result = prev + current; break;
+            case '-': result = prev - current; break;
+            case '*': result = prev * current; break;
+            case '/': result = prev / current; break;
+            default: return;
+        }
+        currentInput = result.toString(); operation = null; resetScreen = true;
+        historyDisplay.textContent = ''; updateDisplay();
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key >= '0' && e.key <= '9') appendNumber(e.key);
+        else if (e.key === '.') appendDecimal();
+        else if (['+', '-', '*', '/'].includes(e.key)) operator(e.key);
+        else if (e.key === '%') percentage();
+        else if (e.key === 'Enter' || e.key === '=') calculate();
+        else if (e.key === 'Escape') clearAll();
+        else if (e.key === 'Backspace') {
+            if (currentInput.length === 1 || (currentInput.length === 2 && currentInput.startsWith('-'))) currentInput = '0';
+            else currentInput = currentInput.slice(0, -1);
+            updateDisplay();
+        }
+    });
+</script>
+</body>
+</html>
